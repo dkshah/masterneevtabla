@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Master Neev Tabla - Official Video Showcase. Learn Tabla rhythms, Taals (Keherwa, Dadra, Teentaal) and watch live performances.">
+    <meta name="keywords"
+        content="Tabla, Master Neev, Indian Classical Music, Tabla Lessons, Teentaal, Keherwa, Dadra, Percussion, Tabla Cover">
+    <meta name="author" content="Master Neev">
+
+    <!-- Social Sharing Previews (WhatsApp, LinkedIn, etc.) -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="http://masterneevtabla.live/">
+    <meta property="og:title" content="Master Neev Tabla | Official Showcase">
+    <meta property="og:description"
+        content="Explore the intricate world of Tabla through curated video lessons and performances. Join our community of rhythm enthusiasts.">
+    <meta property="og:image" content="images/profile_photo.png">
+
+    <title>Master Neev Tabla | Official Showcase</title>
+
+
+
+    <!-- Schema.org JSON-LD -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Master Neev",
+      "url": "http://masterneevtabla.live/",
+      "sameAs": [
+        "https://www.youtube.com/channel/UCnfSjNZZwVl4gs_ZVn9i1ug"
+      ],
+      "jobTitle": "Tabla Artist",
+      "image": "images/profile_photo.png",
+      "description": "Master Neev is a Tabla artist sharing lessons and performances in Indian Classical Music."
+    }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=3">
+    <script src="config.js" defer></script>
+    <script src="script.js?v=2" defer></script>
+</head>
+
+<body>
+    <div class="background-glow"></div>
+
+    <!-- Divine Blessing fixed at bottom left -->
+    <div class="divine-blessing">
+        <img src="images/maa_saraswati.png" alt="Maa Saraswati" class="saraswati-glow">
+        <div class="blessing-text">Dedicated to Maa Saraswati<br>Goddess of Music & Knowledge</div>
+    </div>
+
+    <header class="glass-header">
+        <div class="container header-content">
+            <h1 class="logo">Master Neev <span>Tabla</span></h1>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="videos.html" class="active">Videos</a>
+                <a href="shorts.html">Shorts</a>
+                <div class="nav-item-dropdown">
+                    <span class="nav-dropdown-trigger"
+                        style="font-size: 0.9rem; font-weight: 500; color: var(--text-secondary);">Activities</span>
+                    <div class="nav-dropdown-menu">
+                        <a href="quiz.html">Quiz</a>
+                        <a href="game.html">Rhythm Game</a>
+                    </div>
+                </div>
+                <a href="https://www.youtube.com/channel/UCnfSjNZZwVl4gs_ZVn9i1ug?sub_confirmation=1" target="_blank"
+                    class="btn-primary-small">Subscribe</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Top Stats Pill -->
+    <div class="top-stats-bar">
+        <div class="container">
+            <div class="stats-ticker">
+                <div class="ticker-item">
+                    <span class="ticker-value" id="ticker-subscribers">--</span>
+                    <span class="ticker-label">Subscribers</span>
+                </div>
+                <div class="ticker-sep"></div>
+                <div class="ticker-item">
+                    <span class="ticker-value" id="ticker-videos">--</span>
+                    <span class="ticker-label">Videos</span>
+                </div>
+                <div class="ticker-sep"></div>
+                <div class="ticker-item">
+                    <span class="ticker-value" id="ticker-views">--</span>
+                    <span class="ticker-label">Total Views</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <section id="videos" class="videos-section">
+        <div class="container">
+            <div class="section-header">
+                <h3>Latest Performances</h3>
+                <p>Dive into the latest uploads from the channel.</p>
+            </div>
+            <div class="video-category">
+                <div class="category-header">
+                    <h4 class="category-title">Explore by Taal</h4>
+                    <div class="video-filters" id="video-filters">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="keherwa">Keherwa</button>
+                        <button class="filter-btn" data-filter="dadra">Dadra</button>
+                        <button class="filter-btn" data-filter="teentaal">Teentaal</button>
+                    </div>
+                </div>
+                <div class="video-grid" id="video-grid">
+                    <div class="loading-spinner"></div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <p>&copy; 2026 Master Neev Tabla. All rights reserved.</p>
+            <div class="social-links">
+                <a href="https://www.youtube.com/channel/UCnfSjNZZwVl4gs_ZVn9i1ug" target="_blank">YouTube</a>
+                <span style="margin: 0 10px; color: #555;">|</span>
+                <a href="privacy.html" style="font-size: 0.9rem; text-decoration: none; color: inherit;">Privacy
+                    Policy</a>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
