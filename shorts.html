@@ -45,6 +45,118 @@
     <link rel="stylesheet" href="style.css?v=3">
     <script src="config.js" defer></script>
     <script src="script.js?v=2" defer></script>
+    <style>
+        .unique-shorts-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2.5rem;
+            padding: 4rem 0;
+            perspective: 1800px;
+        }
+
+        .unique-short-card {
+            width: 280px;
+            height: 490px;
+            position: relative;
+            border-radius: 20px;
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.6s ease;
+            cursor: pointer;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+            background: #111;
+            text-decoration: none;
+            display: block;
+            outline: none;
+        }
+
+        .unique-short-card:hover {
+            transform: translateY(-15px) rotateX(8deg) rotateY(12deg);
+            box-shadow: 0 25px 60px rgba(212, 126, 55, 0.25);
+        }
+
+        .unique-short-card:nth-child(even) {
+            transform: translateY(40px);
+        }
+        .unique-short-card:nth-child(even):hover {
+            transform: translateY(20px) rotateX(8deg) rotateY(-12deg);
+        }
+
+        .usc-inner {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 2px solid rgba(212, 170, 120, 0.15);
+        }
+
+        .usc-thumbnail {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .unique-short-card:hover .usc-thumbnail {
+            transform: scale(1.08);
+        }
+
+        .usc-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to top, rgba(20, 13, 10, 0.95) 0%, rgba(20, 13, 10, 0.2) 60%, transparent 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 2rem 1.5rem;
+            opacity: 0.85;
+            transition: opacity 0.4s ease, background 0.4s ease;
+        }
+
+        .unique-short-card:hover .usc-overlay {
+            opacity: 1;
+            background: linear-gradient(to top, rgba(143, 64, 16, 0.95) 0%, rgba(20, 13, 10, 0.4) 60%, transparent 100%);
+        }
+
+        .usc-title {
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+            color: #fff;
+            margin-bottom: 12px;
+            line-height: 1.3;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+            font-weight: bold;
+        }
+
+        .usc-stats {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+
+        .usc-play-btn {
+            width: 55px; height: 55px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #c76f2e, #8f4010);
+            display: flex; justify-content: center; align-items: center;
+            color: #fff;
+            box-shadow: 0 4px 15px var(--accent-glow);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: absolute;
+            bottom: 25px;
+            right: 20px;
+        }
+        
+        .unique-short-card:hover .usc-play-btn {
+            transform: scale(1.15) translateY(-5px);
+            background: linear-gradient(135deg, #eaa469, #c76f2e);
+            color: #fff;
+        }
+    </style>
 </head>
 
 <body>
@@ -104,19 +216,16 @@
     <main>
         <section id="shorts" class="videos-section" style="padding-top: 150px;">
             <div class="container">
-                <div class="video-category">
-                    <div class="category-header">
-                        <h4 class="category-title">Shorts</h4>
-                    </div>
-                    <div class="shorts-grid" id="shorts-grid">
-                        <!-- Shorts will be populated here -->
-                    </div>
+                <div class="category-header exclusive-header" style="text-align: center; margin-bottom: 2rem;">
+                    <h4 class="category-title" style="font-size: 3rem; text-shadow: 0 0 20px var(--accent-glow);">Tabla Shorts</h4>
+                    <p style="color: var(--text-secondary); max-width: 600px; margin: 0 auto; margin-top: 10px; font-size: 1.1rem;">Quick rhythms, viral beats, and masterful tabla techniques packed into 60 seconds.</p>
+                </div>
+                
+                <div class="unique-shorts-container" id="unique-shorts-grid">
+                    <!-- Unique floating shorts will be injected here via JS -->
                 </div>
             </div>
         </section>
-
-
-
     </main>
 
     <footer>

@@ -180,6 +180,11 @@ async function fetchVideos() {
         allFetchedVideos = videos;
         renderVideos(videos, videoGrid);
         renderShorts(shorts, shortsGrid);
+        
+        const uniqueShortsGrid = document.getElementById('unique-shorts-grid');
+        if (uniqueShortsGrid) {
+            renderUniqueShorts(shorts, uniqueShortsGrid);
+        }
 
         const topVideosGrid = document.getElementById('top-videos-grid');
         if (topVideosGrid) {
@@ -459,3 +464,31 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         }
     });
 });
+
+function renderUniqueShorts(shortsToRender, container) {
+    if (!container) return;
+    container.innerHTML = '';
+    
+    shortsToRender.forEach((short) => {
+        const item = document.createElement('a');
+        item.href = `https://www.youtube.com/shorts/${short.id}`;
+        item.target = '_blank';
+        item.className = 'unique-short-card';
+        
+        item.innerHTML = `
+            <div class="usc-inner">
+                <img src="https://img.youtube.com/vi/${short.id}/hqdefault.jpg" alt="${short.title}" class="usc-thumbnail" loading="lazy">
+                <div class="usc-overlay">
+                    <h4 class="usc-title">${short.title.length > 55 ? short.title.substring(0, 52) + '...' : short.title}</h4>
+                    <div class="usc-stats">
+                        <span>${short.views}</span>
+                    </div>
+                </div>
+                <div class="usc-play-btn">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="28" height="28"><path d="M8 5v14l11-7z"/></svg>
+                </div>
+            </div>
+        `;
+        container.appendChild(item);
+    });
+}

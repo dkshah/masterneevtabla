@@ -1,14 +1,14 @@
 /* Tabla Echo - Kids Game CSS */
 :root {
-    --pad-red: #ff4757;
-    --pad-blue: #2ed573;
-    --pad-green: #1e90ff;
-    --pad-yellow: #ffa502;
-    --pad-bg: #2f3542;
-    --glass-bg: rgba(255, 255, 255, 0.1);
+    /* Tabla specific drum pad colors */
+    --pad-red: #c76f2e; /* Copper */
+    --pad-blue: #a36130;  /* Wood */
+    --pad-green: #d19a62; /* Leather tan */
+    --pad-yellow: #8f4010; /* Deep mahogany */
+    --pad-bg: rgba(44, 26, 18, 0.8);
+    --glass-bg: rgba(212, 170, 120, 0.05);
     --font-heading: 'Fredoka', cursive;
-    /* More playful font */
-    --accent-glow: rgba(255, 215, 0, 0.3);
+    --accent-glow: rgba(212, 126, 55, 0.3);
 }
 
 body {
@@ -16,7 +16,7 @@ body {
     padding: 0;
     font-family: 'Fredoka', sans-serif;
     color: #fff;
-    background: radial-gradient(circle at 50% 50%, #2f3640, #1e272e);
+    background: radial-gradient(circle at 50% 50%, #2c1a12, #140d0a);
     min-height: 100vh;
     overflow: hidden;
     user-select: none;

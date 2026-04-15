@@ -1,15 +1,18 @@
 :root {
-    --bg-color: #050505;
-    --bg-gradient: radial-gradient(circle at 50% -20%, #2a2a2a, #050505 60%);
-    --card-bg: rgba(255, 255, 255, 0.03);
-    --card-border: rgba(255, 255, 255, 0.1);
-    --text-primary: #ffffff;
-    --text-secondary: #a0a0a0;
-    --accent-color: #ffd700;
-    --accent-glow: rgba(255, 215, 0, 0.3);
+    /* ✨ Master Neev Tabla Exclusive Theme ✨ */
+    --bg-color: #140d0a; /* Very deep warm mahogany/wood */
+    --card-bg: rgba(44, 26, 18, 0.5); /* Rosewood tone */
+    --card-border: rgba(212, 170, 120, 0.15); /* Leather tan/beige border */
+    --card-hover-border: rgba(212, 170, 120, 0.4);
+    --text-primary: #f8f4e6; /* Drumhead cream/off-white */
+    --text-secondary: #cba88c; /* Tan/sand */
+    --accent-color: #d47e37; /* Copper/Brass for the Bayan metallic look */
+    --accent-hover: #eaa469;
+    --accent-glow: rgba(212, 126, 55, 0.35);
+    --syahi-layer: rgba(10, 8, 8, 0.8); /* The dense black central patch */
     --font-heading: 'Playfair Display', serif;
     --font-body: 'Outfit', sans-serif;
-    --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 * {
@@ -21,7 +24,6 @@
 body {
     font-family: var(--font-body);
     background-color: var(--bg-color);
-    background-image: var(--bg-gradient);
     color: var(--text-primary);
     line-height: 1.6;
     overflow-x: hidden;
@@ -54,13 +56,15 @@ img {
     position: fixed;
     top: 0;
     left: 0;
-    width: 100%;
-    height: 100%;
+    width: 100vw;
+    height: 100vh;
     pointer-events: none;
     background:
-        radial-gradient(circle at 10% 20%, rgba(255, 215, 0, 0.05) 0%, transparent 40%),
-        radial-gradient(circle at 90% 80%, rgba(100, 100, 255, 0.05) 0%, transparent 40%);
+        radial-gradient(circle at 15% 25%, rgba(212, 126, 55, 0.08), transparent 40%), /* Brass/Copper */
+        radial-gradient(circle at 85% 75%, rgba(139, 69, 19, 0.08), transparent 40%), /* Wood */
+        radial-gradient(circle at 50% 50%, rgba(15, 10, 8, 0.5), transparent 80%); /* Syahi/Deep Center */
     z-index: -1;
+    filter: blur(60px);
 }
 
 /* Header */
@@ -69,12 +73,13 @@ img {
     top: 0;
     left: 0;
     width: 100%;
-    padding: 1.5rem 0;
-    background: rgba(5, 5, 5, 0.7);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border-bottom: 1px solid var(--card-border);
+    padding: 1.2rem 0;
+    background: rgba(20, 13, 10, 0.7); /* Deep wood glass */
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 2px solid var(--card-border); /* Slightly thicker to feel like a drum rim */
     z-index: 1000;
+    transition: var(--transition);
 }
 
 .header-content {
@@ -85,9 +90,9 @@ img {
 
 .logo {
     font-family: var(--font-heading);
-    font-size: 1.5rem;
+    font-size: 1.8rem;
     font-weight: 700;
-    letter-spacing: 1px;
+    letter-spacing: -0.5px;
 }
 
 .logo span {
@@ -186,16 +191,19 @@ nav a:hover {
 }
 
 .btn-primary-small {
-    background: rgba(255, 255, 255, 0.1);
-    padding: 0.5rem 1.2rem;
-    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 0.6rem 1.5rem;
+    border-radius: 999px;
     color: var(--text-primary) !important;
-    border: 1px solid transparent;
+    border: 1px solid var(--card-border);
+    font-weight: 500;
+    transition: var(--transition);
 }
 
 .btn-primary-small:hover {
     background: var(--accent-color);
     color: #000 !important;
+    border-color: var(--accent-color);
     transform: translateY(-2px);
     box-shadow: 0 4px 15px var(--accent-glow);
 }
@@ -227,13 +235,15 @@ nav a:hover {
 
 .hero-text h2 {
     font-family: var(--font-heading);
-    font-size: 4rem;
-    line-height: 1.1;
+    font-size: 4.5rem;
+    line-height: 1.05;
     margin-bottom: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -1px;
 }
 
 .gradient-text {
-    background: linear-gradient(135deg, #fff 0%, #a0a0a0 100%);
+    background: linear-gradient(135deg, #ffffff 0%, var(--accent-color) 100%);
     background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -258,34 +268,40 @@ nav a:hover {
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    padding: 0.8rem 2rem;
-    border-radius: 50px;
-    font-weight: 600;
+    padding: 0.8rem 2.2rem;
+    border-radius: 999px;
+    font-weight: 500;
     cursor: pointer;
     transition: var(--transition);
+    font-size: 1.05rem;
+    letter-spacing: 0.5px;
 }
 
 .btn-primary {
-    background: var(--accent-color);
-    color: #000;
-    box-shadow: 0 0 20px var(--accent-glow);
+    background: linear-gradient(135deg, #c76f2e, #8f4010);
+    color: #fff;
+    border: none;
+    box-shadow: 0 4px 15px var(--accent-glow), 0 0 0 2px rgba(212, 170, 120, 0.2);
 }
 
 .btn-primary:hover {
-    background: #e6c200;
-    transform: translateY(-3px);
-    box-shadow: 0 10px 30px var(--accent-glow);
+    background: linear-gradient(135deg, #eaa469, #c76f2e);
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 8px 25px var(--accent-glow), 0 0 0 2px rgba(212, 170, 120, 0.5);
 }
 
 .btn-secondary {
-    background: transparent;
-    border: 1px solid var(--card-border);
+    background: rgba(255, 255, 255, 0.03);
+    border: 2px solid var(--card-border);
     color: var(--text-primary);
+    backdrop-filter: blur(10px);
 }
 
 .btn-secondary:hover {
-    border-color: var(--text-primary);
-    background: rgba(255, 255, 225, 0.05);
+    border-color: var(--accent-color);
+    background: rgba(212, 126, 55, 0.05); /* Copper wash */
+    color: var(--text-primary);
+    transform: translateY(-2px);
 }
 
 .hero-image-wrapper {
@@ -446,14 +462,21 @@ nav a:hover {
 
 /* Video Card Tweaks */
 .video-card {
-    background: #0f0f0f;
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     border: 1px solid var(--card-border);
-    border-radius: 12px;
+    border-radius: 16px;
     overflow: hidden;
     transition: var(--transition);
     display: flex;
     flex-direction: column;
     height: 100%;
+}
+.video-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--card-hover-border);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
 }
 
 .video-thumbnail {
@@ -503,12 +526,12 @@ nav a:hover {
 .video-info {
     flex: 1;
     padding: 1.25rem;
-    background: #1a1a1a;
+    background: rgba(20, 13, 10, 0.8); /* Warm info bg */
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     gap: 1rem;
-    border-top: 1px solid var(--card-border);
+    border-top: 2px solid rgba(212, 170, 120, 0.1); /* "Strap" detail */
 }
 
 .video-info h4 {
@@ -785,7 +808,9 @@ nav a:hover {
 }
 
 .feature-card {
-    background: rgba(255, 255, 255, 0.03);
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     border: 1px solid var(--card-border);
     padding: 2.5rem;
     border-radius: 20px;
@@ -793,9 +818,10 @@ nav a:hover {
 }
 
 .feature-card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-8px);
     background: rgba(255, 255, 255, 0.05);
     border-color: var(--accent-color);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.4), 0 0 15px var(--accent-glow);
 }
 
 .feature-icon {
