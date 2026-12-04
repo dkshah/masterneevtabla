@@ -1,149 +1,95 @@
-/* Tabla Echo - Kids Game CSS */
+/* Tabla Echo — Rhythm Game CSS (Cream & Sage Green) */
 :root {
-    /* Tabla specific drum pad colors */
-    --pad-red: #c76f2e; /* Copper */
-    --pad-blue: #a36130;  /* Wood */
-    --pad-green: #d19a62; /* Leather tan */
-    --pad-yellow: #8f4010; /* Deep mahogany */
-    --pad-bg: rgba(44, 26, 18, 0.8);
-    --glass-bg: rgba(212, 170, 120, 0.05);
-    --font-heading: 'Fredoka', cursive;
-    --accent-glow: rgba(212, 126, 55, 0.3);
+    --pad-red: #557a60;
+    --pad-blue: #2f4a38;
+    --pad-green: #b5894a;
+    --pad-yellow: #c8644b;
 }
 
 body {
-    margin: 0;
-    padding: 0;
-    font-family: 'Fredoka', sans-serif;
-    color: #fff;
-    background: radial-gradient(circle at 50% 50%, #2c1a12, #140d0a);
-    min-height: 100vh;
     overflow: hidden;
     user-select: none;
     -webkit-user-select: none;
     touch-action: none;
 }
 
-/* Background */
-.background-glow {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: radial-gradient(circle, rgba(255, 255, 255, 0.05) 0%, transparent 60%);
-    opacity: 0.5;
-    z-index: -1;
-}
-
-/* Header */
-.glass-header {
-    position: fixed;
-    top: 0;
-    width: 100%;
-    padding: 1rem 0;
-    background: rgba(0, 0, 0, 0.6);
-    backdrop-filter: blur(10px);
-    z-index: 100;
-}
-
-.header-content {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0 1rem;
-}
-
-.logo {
-    font-size: 1.5rem;
-    font-weight: 700;
-}
-
-.logo span {
-    color: gold;
-}
-
-/* Main Container */
 .game-main {
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
-    padding-top: 60px;
-    padding-bottom: 20px;
-    box-sizing: border-box;
+    min-height: 100vh;
+    padding: calc(var(--header-height) + 20px) 1.25rem 24px;
 }
 
 .game-container {
     width: 100%;
     max-width: 500px;
-    height: 100%;
     display: flex;
     flex-direction: column;
-    justify-content: space-evenly;
+    justify-content: center;
     align-items: center;
+    gap: 1.75rem;
     position: relative;
 }
 
-/* Status / Score */
 .game-header {
     text-align: center;
-    margin-bottom: 20px;
 }
 
 .score-pill {
-    background: #57606f;
-    padding: 0.5rem 1.5rem;
-    border-radius: 50px;
-    font-size: 1.2rem;
-    font-weight: bold;
+    background: var(--accent-gold-soft);
+    color: var(--accent-light);
+    padding: 0.45rem 1.35rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.92rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
     display: inline-block;
-    margin-bottom: 0.5rem;
-    border: 2px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 0.65rem;
+    border: 1px solid rgba(85, 122, 96, 0.3);
 }
 
 #status-text {
-    font-size: 2rem;
-    font-weight: 600;
+    font-family: var(--font-heading);
+    font-size: 2.1rem;
+    font-weight: 700;
     margin: 0;
-    min-height: 2.5rem;
-    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    min-height: 2.6rem;
+    color: var(--text-primary);
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), color 0.2s ease;
 }
 
 .status-highlight {
-    color: gold;
-    transform: scale(1.1);
+    color: var(--accent-color) !important;
+    transform: scale(1.06);
 }
 
-/* The Pads (Simon Says Board) */
+/* Circular Tabla Pad Board */
 .pads-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     grid-template-rows: 1fr 1fr;
-    gap: 20px;
-    width: 90vw;
-    height: 90vw;
-    max-width: 400px;
-    max-height: 400px;
-    margin: 0 auto;
-    background: #2f3542;
+    gap: 18px;
+    width: min(86vw, 390px);
+    height: min(86vw, 390px);
+    background: #ffffff;
     padding: 20px;
     border-radius: 50%;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
-    border: 8px solid #57606f;
+    box-shadow: var(--shadow-lg);
+    border: 4px solid var(--border-medium);
 }
 
 .game-pad {
     width: 100%;
     height: 100%;
     border-radius: 20px;
-    /* Squircle */
     border: none;
     cursor: pointer;
     position: relative;
-    transition: all 0.1s;
+    transition: transform 0.12s ease, filter 0.15s ease, box-shadow 0.15s ease;
     outline: none;
-    box-shadow: inset 0 -8px rgba(0, 0, 0, 0.2), 0 5px 15px rgba(0, 0, 0, 0.3);
+    box-shadow: inset 0 -6px rgba(0, 0, 0, 0.2), 0 6px 16px rgba(17, 17, 19, 0.12);
     -webkit-tap-highlight-color: transparent;
     display: flex;
     justify-content: center;
@@ -152,85 +98,66 @@ body {
 
 .game-pad:active {
     transform: scale(0.95);
-    box-shadow: inset 0 0px rgba(0, 0, 0, 0.2), 0 2px 5px rgba(0, 0, 0, 0.3);
 }
 
-.pad-red {
-    background: var(--pad-red);
-    border-top-left-radius: 100%;
-}
-
-.pad-blue {
-    background: var(--pad-blue);
-    border-top-right-radius: 100%;
-}
-
-.pad-green {
-    background: var(--pad-green);
-    border-bottom-left-radius: 100%;
-}
-
-.pad-yellow {
-    background: var(--pad-yellow);
-    border-bottom-right-radius: 100%;
-}
+.pad-red { background: var(--pad-red); border-top-left-radius: 100%; }
+.pad-blue { background: var(--pad-blue); border-top-right-radius: 100%; }
+.pad-green { background: var(--pad-green); border-bottom-left-radius: 100%; }
+.pad-yellow { background: var(--pad-yellow); border-bottom-right-radius: 100%; }
 
 .pad-label {
-    font-size: 1.5rem;
-    font-weight: bold;
-    color: rgba(255, 255, 255, 0.9);
-    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    font-family: var(--font-heading);
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
     pointer-events: none;
 }
 
-/* Active Pad Glow */
 .game-pad.active {
-    filter: brightness(1.6) saturate(1.2);
-    box-shadow: 0 0 30px var(--accent-glow), inset 0 0 20px rgba(255, 255, 255, 0.5);
-    transform: scale(0.98);
+    filter: brightness(1.3) saturate(1.15);
+    box-shadow: 0 0 32px rgba(85, 122, 96, 0.5), inset 0 0 22px rgba(255, 255, 255, 0.55);
+    transform: scale(0.97);
 }
 
-/* Controls */
 .controls-area {
-    margin-top: 2rem;
     text-align: center;
+    min-height: 54px;
 }
 
 .btn-primary-large {
-    background: linear-gradient(135deg, #ffa502, #ff7f50);
+    background: var(--text-primary);
     border: none;
-    padding: 1rem 3rem;
-    border-radius: 50px;
-    font-size: 1.5rem;
-    font-weight: bold;
-    color: #fff;
+    padding: 0.95rem 2.6rem;
+    border-radius: var(--radius-pill);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #ffffff;
     cursor: pointer;
-    /* Hidden until game over */
-    box-shadow: 0 10px 30px rgba(255, 127, 80, 0.4);
-    transition: transform 0.2s;
+    box-shadow: var(--shadow-md);
+    transition: var(--transition);
     display: none;
-    /* Hidden by default */
 }
 
-.btn-primary-large:active {
-    transform: scale(0.95);
+.btn-primary-large:hover {
+    background: var(--accent-color);
+    transform: translateY(-2px);
 }
 
-/* Overlay */
+/* Game Overlay */
 #game-overlay {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.95);
+    inset: 0;
+    background: rgba(17, 17, 19, 0.55);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     display: flex;
     justify-content: center;
     align-items: center;
-    z-index: 200;
+    z-index: 1500;
     opacity: 0;
     visibility: hidden;
-    transition: opacity 0.4s;
+    transition: opacity 0.35s ease, visibility 0.35s ease;
 }
 
 #game-overlay.active {
@@ -239,297 +166,80 @@ body {
 }
 
 .overlay-content {
-    background: #fff;
-    color: #333;
-    padding: 3rem;
-    border-radius: 30px;
+    background: #ffffff;
+    color: var(--text-primary);
+    padding: 3rem 2.4rem;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-medium);
     text-align: center;
     max-width: 90%;
-    width: 400px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    width: 430px;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    overflow: hidden;
+}
+
+.overlay-content::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--accent-color), var(--accent-gold));
 }
 
 .overlay-content h1 {
-    font-family: 'Fredoka', cursive;
-    color: var(--pad-red);
-    font-size: 3rem;
-    margin-bottom: 1rem;
+    font-family: var(--font-heading);
+    color: var(--text-primary);
+    font-size: 2.5rem;
+    margin-bottom: 0.85rem;
 }
 
 .overlay-content p {
-    font-size: 1.2rem;
-    color: #666;
-    margin-bottom: 2rem;
+    font-size: 1rem;
+    color: var(--text-secondary);
+    margin-bottom: 1.75rem;
 }
 
 .sub-note {
-    font-size: 0.9rem;
-    color: #888;
+    font-size: 0.88rem;
+    color: var(--text-muted);
     margin-bottom: 1rem;
 }
 
-.btn-cta {
-    background: #ff0000;
-    color: #fff;
-    border: none;
-    padding: 1rem 2rem;
-    font-size: 1.2rem;
-    font-weight: bold;
-    border-radius: 50px;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    width: 100%;
-    justify-content: center;
-    box-shadow: 0 10px 20px rgba(255, 0, 0, 0.3);
-}
-
 .btn-play-huge {
-    background: #2ed573;
-    color: #fff;
+    background: var(--accent-color);
+    color: #ffffff;
     border: none;
-    width: 100px;
-    height: 100px;
+    width: 108px;
+    height: 108px;
     border-radius: 50%;
-    font-size: 1.5rem;
-    font-weight: bold;
+    font-size: 1.25rem;
+    font-weight: 800;
     cursor: pointer;
-    box-shadow: 0 10px 30px rgba(46, 213, 115, 0.4);
-    animation: bounce 2s infinite;
+    box-shadow: 0 12px 34px var(--accent-glow);
+    transition: var(--transition);
 }
 
-@keyframes bounce {
-
-    0%,
-    20%,
-    50%,
-    80%,
-    100% {
-        transform: translateY(0);
-    }
-
-    40% {
-        transform: translateY(-20px);
-    }
-
-    60% {
-        transform: translateY(-10px);
-    }
+.btn-play-huge:hover {
+    transform: scale(1.08);
+    background: var(--yt-red-hover);
 }
 
 .hidden {
     display: none !important;
 }
 
-/* Footer Fix */
-footer {
-    display: none;
-    /* Hide footer on game page for cleanliness */
-}
-
-/* Mobile Responsive Adjustments */
 @media (max-width: 768px) {
-    .game-main {
-        padding-top: 50px;
-        /* Reduced further */
-        padding-bottom: 10px;
-    }
-
-    .game-container {
-        justify-content: center;
-        /* Center content vertically */
-        gap: 15px;
-        /* Add explicit gap */
-    }
-
     .pads-grid {
-        width: 85vw;
-        height: 85vw;
-        max-width: 320px;
-        /* Limit max size on mobile */
-        max-height: 320px;
-        gap: 15px;
+        width: min(84vw, 310px);
+        height: min(84vw, 310px);
+        gap: 14px;
         padding: 15px;
-        border-width: 6px;
-    }
-
-    .game-header {
-        margin-bottom: 10px;
     }
 
     #status-text {
-        font-size: 1.5rem;
-        /* Smaller text */
-        min-height: 2rem;
-    }
-
-    .score-pill {
-        padding: 0.3rem 1rem;
-        font-size: 1rem;
-    }
-
-    .controls-area {
-        margin-top: 1rem;
-    }
-
-    .btn-primary-large {
-        padding: 0.8rem 2rem;
-        font-size: 1.2rem;
-    }
-
-    /* Adjust overlay for small screens */
-    .overlay-content {
-        padding: 1.5rem;
-    }
-
-    .overlay-content h1 {
-        font-size: 2rem;
-    }
-
-    .btn-play-huge {
-        width: 80px;
-        height: 80px;
-        font-size: 1.2rem;
-    }
-}
-
-/* Very Small Height Screens (Landscape Mobile) */
-@media (max-height: 500px) {
-    .game-main {
-        padding-top: 10px;
-        /* Minimal padding */
-        flex-direction: row;
-        /* Side-by-side layout? */
-        align-items: center;
-    }
-
-    .game-container {
-        flex-direction: row;
-        justify-content: center;
-        gap: 20px;
-        max-width: 100%;
-    }
-
-    .pads-grid {
-        width: 70vh;
-        height: 70vh;
-        max-width: none;
-        max-height: none;
-        margin: 0;
-    }
-
-    .game-header {
-        position: absolute;
-        /* Float header */
-        top: 10px;
-        left: 20px;
-        text-align: left;
-    }
-}
-
-/* Top Stats Bar (Unique Display) */
-.top-stats-bar {
-    position: fixed;
-    top: 110px;
-    left: 0;
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    z-index: 90;
-    pointer-events: none;
-    transition: all 0.3s ease;
-}
-
-.stats-ticker {
-    pointer-events: auto;
-    background: rgba(15, 15, 20, 0.85);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: 50px;
-    padding: 0.5rem 1.5rem;
-    display: flex;
-    align-items: center;
-    gap: 1.5rem;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
-    animation: slideInDown 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-    transform: translateY(-20px);
-    opacity: 0;
-}
-
-@keyframes slideInDown {
-    to {
-        transform: translateY(0);
-        opacity: 1;
-    }
-}
-
-.ticker-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    line-height: 1.1;
-}
-
-.ticker-value {
-    color: var(--pad-yellow);
-    font-weight: 700;
-    font-size: 1rem;
-    font-family: 'Fredoka', sans-serif;
-    /* Matching game font */
-}
-
-.ticker-label {
-    color: #ccc;
-    font-size: 0.65rem;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    font-family: sans-serif;
-    margin-top: 2px;
-}
-
-.ticker-sep {
-    width: 1px;
-    height: 24px;
-    background: rgba(255, 255, 255, 0.15);
-}
-
-/* Override padding to fit stats bar */
-.game-main {
-    padding-top: 170px;
-}
-
-/* Adjust for Mobile */
-@media (max-width: 768px) {
-    .top-stats-bar {
-        top: 60px;
-    }
-
-    .stats-ticker {
-        padding: 0.3rem 1rem;
-        gap: 1rem;
-        transform: scale(0.9);
-    }
-
-    .game-main {
-        padding-top: 110px;
-    }
-}
-
-/* Hide or move in landscape short screens */
-@media (max-height: 500px) {
-    .top-stats-bar {
-        position: fixed;
-        top: auto;
-        bottom: 10px;
-        /* Move to bottom? or hide */
-        display: none;
-        /* Hide to save space for game */
-    }
-
-    .game-main {
-        padding-top: 10px;
-        /* Revert to minimal padding */
+        font-size: 1.65rem;
     }
 }

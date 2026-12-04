@@ -5,237 +5,140 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
-        content="Master Neev Tabla - Official Video Showcase. Learn Tabla rhythms, Taals (Keherwa, Dadra, Teentaal) and watch live performances.">
+        content="Master Neev Tabla Shorts — Quick 60-second rhythms, viral beats, and masterful Tabla techniques from YouTube Shorts.">
     <meta name="keywords"
-        content="Tabla, Master Neev, Indian Classical Music, Tabla Lessons, Teentaal, Keherwa, Dadra, Percussion, Tabla Cover">
+        content="Tabla Shorts, Master Neev, Indian Classical Music, Tabla Reels, Keherwa, Dadra, Teentaal">
     <meta name="author" content="Master Neev">
 
-    <!-- Social Sharing Previews (WhatsApp, LinkedIn, etc.) -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="http://masterneevtabla.live/">
-    <meta property="og:title" content="Master Neev Tabla | Official Showcase">
+    <meta property="og:url" content="http://masterneevtabla.live/shorts.html">
+    <meta property="og:title" content="Tabla Shorts | Master Neev Tabla">
     <meta property="og:description"
-        content="Explore the intricate world of Tabla through curated video lessons and performances. Join our community of rhythm enthusiasts.">
+        content="Quick rhythms, viral beats, and masterful Tabla techniques packed into 60 seconds.">
     <meta property="og:image" content="images/profile_photo.png">
 
-    <title>Master Neev Tabla | Official Showcase</title>
+    <title>Tabla Shorts | Master Neev Tabla</title>
 
-
-
-    <!-- Schema.org JSON-LD -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Master Neev",
-      "url": "http://masterneevtabla.live/",
-      "sameAs": [
-        "https://www.youtube.com/channel/UCnfSjNZZwVl4gs_ZVn9i1ug"
-      ],
-      "jobTitle": "Tabla Artist",
-      "image": "images/profile_photo.png",
-      "description": "Master Neev is a Tabla artist sharing lessons and performances in Indian Classical Music."
-    }
-    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="stylesheet" href="style.css?v=6">
     <script src="config.js" defer></script>
-    <script src="script.js?v=2" defer></script>
-    <style>
-        .unique-shorts-container {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 2.5rem;
-            padding: 4rem 0;
-            perspective: 1800px;
-        }
-
-        .unique-short-card {
-            width: 280px;
-            height: 490px;
-            position: relative;
-            border-radius: 20px;
-            transform-style: preserve-3d;
-            transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.6s ease;
-            cursor: pointer;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.6);
-            background: #111;
-            text-decoration: none;
-            display: block;
-            outline: none;
-        }
-
-        .unique-short-card:hover {
-            transform: translateY(-15px) rotateX(8deg) rotateY(12deg);
-            box-shadow: 0 25px 60px rgba(212, 126, 55, 0.25);
-        }
-
-        .unique-short-card:nth-child(even) {
-            transform: translateY(40px);
-        }
-        .unique-short-card:nth-child(even):hover {
-            transform: translateY(20px) rotateX(8deg) rotateY(-12deg);
-        }
-
-        .usc-inner {
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            border-radius: 20px;
-            overflow: hidden;
-            border: 2px solid rgba(212, 170, 120, 0.15);
-        }
-
-        .usc-thumbnail {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
-        }
-
-        .unique-short-card:hover .usc-thumbnail {
-            transform: scale(1.08);
-        }
-
-        .usc-overlay {
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: linear-gradient(to top, rgba(20, 13, 10, 0.95) 0%, rgba(20, 13, 10, 0.2) 60%, transparent 100%);
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-end;
-            padding: 2rem 1.5rem;
-            opacity: 0.85;
-            transition: opacity 0.4s ease, background 0.4s ease;
-        }
-
-        .unique-short-card:hover .usc-overlay {
-            opacity: 1;
-            background: linear-gradient(to top, rgba(143, 64, 16, 0.95) 0%, rgba(20, 13, 10, 0.4) 60%, transparent 100%);
-        }
-
-        .usc-title {
-            font-family: var(--font-heading);
-            font-size: 1.25rem;
-            color: #fff;
-            margin-bottom: 12px;
-            line-height: 1.3;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
-            font-weight: bold;
-        }
-
-        .usc-stats {
-            font-size: 0.9rem;
-            color: var(--text-secondary);
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            margin-bottom: 25px;
-            font-weight: 500;
-        }
-
-        .usc-play-btn {
-            width: 55px; height: 55px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #c76f2e, #8f4010);
-            display: flex; justify-content: center; align-items: center;
-            color: #fff;
-            box-shadow: 0 4px 15px var(--accent-glow);
-            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            position: absolute;
-            bottom: 25px;
-            right: 20px;
-        }
-        
-        .unique-short-card:hover .usc-play-btn {
-            transform: scale(1.15) translateY(-5px);
-            background: linear-gradient(135deg, #eaa469, #c76f2e);
-            color: #fff;
-        }
-    </style>
+    <script src="script.js?v=4" defer></script>
 </head>
 
 <body>
     <div class="background-glow"></div>
 
-    <!-- Divine Blessing fixed at bottom left -->
-    <div class="divine-blessing">
-        <img src="images/maa_saraswati.png" alt="Maa Saraswati" class="saraswati-glow">
-        <div class="blessing-text">Dedicated to Maa Saraswati<br>Goddess of Music & Knowledge</div>
-    </div>
-
     <header class="glass-header">
         <div class="container header-content">
-            <h1 class="logo">Master Neev <span>Tabla</span></h1>
-            <nav>
+            <a href="index.html" class="logo">
+                <span class="logo-mark" aria-hidden="true"></span>
+                Master Neev <span>Tabla</span>
+            </a>
+
+            <button class="mobile-menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+                    <line x1="3" y1="6" x2="21" y2="6" />
+                    <line x1="3" y1="12" x2="21" y2="12" />
+                    <line x1="3" y1="18" x2="21" y2="18" />
+                </svg>
+            </button>
+
+            <nav class="main-nav">
                 <a href="index.html">Home</a>
                 <a href="videos.html">Videos</a>
                 <a href="shorts.html" class="active">Shorts</a>
+                <a href="taals.html">Taals</a>
                 <div class="nav-item-dropdown">
-                    <span class="nav-dropdown-trigger"
-                        style="font-size: 0.9rem; font-weight: 500; color: var(--text-secondary);">Activities</span>
+                    <span class="nav-dropdown-trigger">Learn &amp; Play</span>
                     <div class="nav-dropdown-menu">
-                        <a href="quiz.html">Quiz</a>
-                        <a href="game.html">Rhythm Game</a>
+                        <a href="resources.html">Free Practice Sheets</a>
+                        <a href="quiz.html">Tabla Quiz</a>
+                        <a href="game.html">Rhythm Echo Game</a>
                     </div>
                 </div>
-                <a href="https://www.youtube.com/channel/UCnfSjNZZwVl4gs_ZVn9i1ug?sub_confirmation=1" target="_blank"
-                    class="btn-primary-small">Subscribe</a>
+                <a href="https://www.youtube.com/channel/UCnfSjNZZwVl4gs_ZVn9i1ug?sub_confirmation=1"
+                    target="_blank" rel="noopener noreferrer" class="btn-primary-small">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15">
+                        <path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z" />
+                    </svg>
+                    Subscribe
+                </a>
             </nav>
         </div>
     </header>
 
-    <!-- Top Stats Pill -->
-    <div class="top-stats-bar">
-        <div class="container">
-            <div class="stats-ticker">
-                <div class="ticker-item">
-                    <span class="ticker-value" id="ticker-subscribers">--</span>
-                    <span class="ticker-label">Subscribers</span>
-                </div>
-                <div class="ticker-sep"></div>
-                <div class="ticker-item">
-                    <span class="ticker-value" id="ticker-videos">--</span>
-                    <span class="ticker-label">Videos</span>
-                </div>
-                <div class="ticker-sep"></div>
-                <div class="ticker-item">
-                    <span class="ticker-value" id="ticker-views">--</span>
-                    <span class="ticker-label">Total Views</span>
-                </div>
-            </div>
-        </div>
-    </div>
-
-
-
     <main>
-        <section id="shorts" class="videos-section" style="padding-top: 150px;">
-            <div class="container">
-                <div class="category-header exclusive-header" style="text-align: center; margin-bottom: 2rem;">
-                    <h4 class="category-title" style="font-size: 3rem; text-shadow: 0 0 20px var(--accent-glow);">Tabla Shorts</h4>
-                    <p style="color: var(--text-secondary); max-width: 600px; margin: 0 auto; margin-top: 10px; font-size: 1.1rem;">Quick rhythms, viral beats, and masterful tabla techniques packed into 60 seconds.</p>
+        <section class="page-hero">
+            <div class="container page-hero-inner">
+                <div>
+                    <span class="eyebrow">Vertical Rhythm Gallery</span>
+                    <h2>Tabla <span class="gradient-text">Shorts</span></h2>
+                    <p>Quick rhythms, viral beats, and crisp Tabla techniques packed into 60 seconds. Click any card to
+                        watch directly on YouTube Shorts.</p>
                 </div>
-                
+                <a href="https://www.youtube.com/channel/UCnfSjNZZwVl4gs_ZVn9i1ug/shorts" target="_blank"
+                    rel="noopener noreferrer" class="btn-cta">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                        <path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z" />
+                    </svg>
+                    Open Shorts on YouTube
+                </a>
+            </div>
+        </section>
+
+        <section id="shorts" class="videos-section">
+            <div class="container">
                 <div class="unique-shorts-container" id="unique-shorts-grid">
-                    <!-- Unique floating shorts will be injected here via JS -->
+                    <div class="loading-spinner"></div>
                 </div>
             </div>
         </section>
     </main>
 
     <footer>
-        <div class="container footer-content">
-            <p>&copy; 2026 Master Neev Tabla. All rights reserved.</p>
-            <div class="social-links">
-                <a href="https://www.youtube.com/channel/UCnfSjNZZwVl4gs_ZVn9i1ug" target="_blank">YouTube</a>
-                <span style="margin: 0 10px; color: #555;">|</span>
-                <a href="privacy.html" style="font-size: 0.9rem; text-decoration: none; color: inherit;">Privacy
-                    Policy</a>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <span class="logo-mark" aria-hidden="true"></span>
+                        Master Neev <span>Tabla</span>
+                    </a>
+                    <p>Official digital showcase of Master Neev — sharing Indian Classical Tabla performances, Taal
+                        tutorials, and rhythm shorts.</p>
+                </div>
+                <div class="footer-col">
+                    <h5>Explore</h5>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="videos.html">All Videos</a></li>
+                        <li><a href="shorts.html">Tabla Shorts</a></li>
+                        <li><a href="taals.html">Taal Library</a></li>
+                        <li><a href="resources.html">Free Practice Sheets</a></li>
+                        <li><a href="quiz.html">Tabla Quiz</a></li>
+                        <li><a href="game.html">Rhythm Echo Game</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h5>Connect</h5>
+                    <ul>
+                        <li><a href="https://www.youtube.com/channel/UCnfSjNZZwVl4gs_ZVn9i1ug" target="_blank"
+                                rel="noopener noreferrer">YouTube Channel</a></li>
+                        <li><a href="https://www.youtube.com/channel/UCnfSjNZZwVl4gs_ZVn9i1ug?sub_confirmation=1"
+                                target="_blank" rel="noopener noreferrer">Subscribe</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Master Neev Tabla. All rights reserved.</p>
+                <div class="footer-dedication">
+                    <img src="images/maa_saraswati.png" alt="Maa Saraswati">
+                    <span>Dedicated to Maa Saraswati — Goddess of Music &amp; Knowledge</span>
+                </div>
             </div>
         </div>
     </footer>

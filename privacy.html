@@ -8,15 +8,13 @@
     <meta name="description"
         content="Privacy Policy for Master Neev Tabla regarding data collection, cookies, and advertising.">
 
-    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
         rel="stylesheet">
-
-    <!-- Styles -->
-    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="stylesheet" href="style.css?v=6">
+    <script src="script.js?v=4" defer></script>
 </head>
 
 <body>
@@ -24,74 +22,132 @@
 
     <header class="glass-header">
         <div class="container header-content">
-            <h1 class="logo">Master Neev <span>Tabla</span></h1>
-            <nav>
+            <a href="index.html" class="logo">
+                <span class="logo-mark" aria-hidden="true"></span>
+                Master Neev <span>Tabla</span>
+            </a>
+
+            <button class="mobile-menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+                    <line x1="3" y1="6" x2="21" y2="6" />
+                    <line x1="3" y1="12" x2="21" y2="12" />
+                    <line x1="3" y1="18" x2="21" y2="18" />
+                </svg>
+            </button>
+
+            <nav class="main-nav">
                 <a href="index.html">Home</a>
                 <a href="videos.html">Videos</a>
                 <a href="shorts.html">Shorts</a>
+                <a href="taals.html">Taals</a>
                 <div class="nav-item-dropdown">
-                    <span class="nav-dropdown-trigger"
-                        style="font-size: 0.9rem; font-weight: 500; color: var(--text-secondary);">Activities</span>
+                    <span class="nav-dropdown-trigger">Learn &amp; Play</span>
                     <div class="nav-dropdown-menu">
-                        <a href="quiz.html">Quiz</a>
-                        <a href="game.html">Echo Game</a>
+                        <a href="resources.html">Free Practice Sheets</a>
+                        <a href="quiz.html">Tabla Quiz</a>
+                        <a href="game.html">Rhythm Echo Game</a>
                     </div>
                 </div>
+                <a href="https://www.youtube.com/channel/UCnfSjNZZwVl4gs_ZVn9i1ug?sub_confirmation=1"
+                    target="_blank" rel="noopener noreferrer" class="btn-primary-small">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15">
+                        <path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z" />
+                    </svg>
+                    Subscribe
+                </a>
             </nav>
         </div>
     </header>
 
     <main>
-        <section class="section-header" style="padding-top: 200px;">
+        <section class="page-hero">
             <div class="container">
-                <h2>Privacy Policy</h2>
+                <span class="eyebrow">Legal</span>
+                <h2>Privacy <span class="gradient-text">Policy</span></h2>
                 <p>Last updated: February 2026</p>
             </div>
         </section>
 
-        <section class="container" style="max-width: 800px; padding-bottom: 50px; color: var(--text-secondary);">
-            <div class="glass-card" style="padding: 2rem;">
-                <h3>1. Introduction</h3>
-                <p>Welcome to Master Neev Tabla ("we," "our," or "us"). We respect your privacy and are committed to
-                    protecting your personal data. This privacy policy will inform you as to how we look after your
-                    personal data when you visit our website and tell you about your privacy rights and how the law
-                    protects you.</p>
+        <section class="section-pad">
+            <div class="container" style="max-width: 840px;">
+                <div class="glass-card">
+                    <h3>1. Introduction</h3>
+                    <p>Welcome to Master Neev Tabla ("we," "our," or "us"). We respect your privacy and are committed to
+                        protecting your personal data. This privacy policy will inform you as to how we look after your
+                        personal data when you visit our website and tell you about your privacy rights and how the law
+                        protects you.</p>
 
-                <h3>2. Advertising and Cookies</h3>
-                <p>We use Google AdSense to serve ads. Google uses cookies to serve ads based on your prior visits to
-                    our website or other websites.</p>
-                <p>Google's use of advertising cookies enables it and its partners to serve ads to you based on your
-                    visit to our site and/or other sites on the Internet.</p>
-                <p>You may opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads"
-                        target="_blank" style="color: var(--accent-color);">Google's Ad Settings</a>.</p>
+                    <h3>2. Advertising and Cookies</h3>
+                    <p>We use Google AdSense to serve ads. Google uses cookies to serve ads based on your prior visits
+                        to our website or other websites.</p>
+                    <p>Google's use of advertising cookies enables it and its partners to serve ads to you based on your
+                        visit to our site and/or other sites on the Internet.</p>
+                    <p>You may opt out of personalized advertising by visiting <a
+                            href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer"
+                            style="color: var(--accent-light); text-decoration: underline;">Google's Ad Settings</a>.</p>
 
-                <h3>3. GDPR and User Rights (EEA & UK)</h3>
-                <p>If you are a resident of the European Economic Area (EEA) or the UK, you have certain data protection
-                    rights, including:</p>
-                <ul>
-                    <li>The right to access, update or delete the information we have on you.</li>
-                    <li>The right of rectification.</li>
-                    <li>The right to object.</li>
-                    <li>The right of restriction.</li>
-                    <li>The right to data portability.</li>
-                    <li>The right to withdraw consent.</li>
-                </ul>
-                <p>When you first visit our site from these regions, you will be presented with a consent message where
-                    you can manage your preferences regarding personalized ads and cookies.</p>
+                    <h3>3. GDPR and User Rights (EEA &amp; UK)</h3>
+                    <p>If you are a resident of the European Economic Area (EEA) or the UK, you have certain data
+                        protection rights, including:</p>
+                    <ul>
+                        <li>The right to access, update or delete the information we have on you.</li>
+                        <li>The right of rectification.</li>
+                        <li>The right to object.</li>
+                        <li>The right of restriction.</li>
+                        <li>The right to data portability.</li>
+                        <li>The right to withdraw consent.</li>
+                    </ul>
+                    <p>When you first visit our site from these regions, you will be presented with a consent message
+                        where you can manage your preferences regarding personalized ads and cookies.</p>
 
-                <h3>4. Contact Us</h3>
-                <p>If you have any questions about this Privacy Policy, you can contact us via our YouTube channel or
-                    social media profiles.</p>
+                    <h3>4. Contact Us</h3>
+                    <p>If you have any questions about this Privacy Policy, you can contact us via our YouTube channel
+                        or social media profiles.</p>
+                </div>
             </div>
         </section>
     </main>
 
     <footer>
-        <div class="container footer-content">
-            <p>&copy; 2026 Master Neev Tabla. All rights reserved.</p>
-            <div class="footer-links" style="margin-top: 10px;">
-                <a href="privacy.html"
-                    style="color: var(--text-secondary); text-decoration: none; font-size: 0.9rem;">Privacy Policy</a>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <span class="logo-mark" aria-hidden="true"></span>
+                        Master Neev <span>Tabla</span>
+                    </a>
+                    <p>Official digital showcase of Master Neev — sharing Indian Classical Tabla performances, Taal
+                        tutorials, and rhythm shorts.</p>
+                </div>
+                <div class="footer-col">
+                    <h5>Explore</h5>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="videos.html">All Videos</a></li>
+                        <li><a href="shorts.html">Tabla Shorts</a></li>
+                        <li><a href="taals.html">Taal Library</a></li>
+                        <li><a href="resources.html">Free Practice Sheets</a></li>
+                        <li><a href="quiz.html">Tabla Quiz</a></li>
+                        <li><a href="game.html">Rhythm Echo Game</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h5>Connect</h5>
+                    <ul>
+                        <li><a href="https://www.youtube.com/channel/UCnfSjNZZwVl4gs_ZVn9i1ug" target="_blank"
+                                rel="noopener noreferrer">YouTube Channel</a></li>
+                        <li><a href="https://www.youtube.com/channel/UCnfSjNZZwVl4gs_ZVn9i1ug?sub_confirmation=1"
+                                target="_blank" rel="noopener noreferrer">Subscribe</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Master Neev Tabla. All rights reserved.</p>
+                <div class="footer-dedication">
+                    <img src="images/maa_saraswati.png" alt="Maa Saraswati">
+                    <span>Dedicated to Maa Saraswati — Goddess of Music &amp; Knowledge</span>
+                </div>
             </div>
         </div>
     </footer>

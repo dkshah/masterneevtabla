@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Interactive Tabla Taal & Bols Practice Library by Master Neev. Learn Teentaal, Keherwa, Dadra, Rupak, and Jhaptaal with live beat metronome and YouTube video lessons.">
+    <meta name="keywords"
+        content="Tabla Taals, Teentaal Bols, Keherwa Taal, Dadra Taal, Rupak Taal, Jhaptaal, Tabla Metronome, Master Neev">
+    <meta name="author" content="Master Neev">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="http://masterneevtabla.live/taals.html">
+    <meta property="og:title" content="Taal & Bols Practice Library | Master Neev Tabla">
+    <meta property="og:description"
+        content="Interactive beat charts, Matra breakdowns, and live metronome for Teentaal, Keherwa, Dadra, Rupak, and Jhaptaal.">
+    <meta property="og:image" content="images/profile_photo.png">
+
+    <title>Taal &amp; Bols Practice Library | Master Neev Tabla</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=6">
+    <link rel="stylesheet" href="learn.css?v=1">
+    <script src="config.js" defer></script>
+    <script src="script.js?v=4" defer></script>
+    <script src="taals.js?v=1" defer></script>
+</head>
+
+<body>
+    <div class="background-glow"></div>
+
+    <header class="glass-header">
+        <div class="container header-content">
+            <a href="index.html" class="logo">
+                <span class="logo-mark" aria-hidden="true"></span>
+                Master Neev <span>Tabla</span>
+            </a>
+
+            <button class="mobile-menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+                    <line x1="3" y1="6" x2="21" y2="6" />
+                    <line x1="3" y1="12" x2="21" y2="12" />
+                    <line x1="3" y1="18" x2="21" y2="18" />
+                </svg>
+            </button>
+
+            <nav class="main-nav">
+                <a href="index.html">Home</a>
+                <a href="videos.html">Videos</a>
+                <a href="shorts.html">Shorts</a>
+                <a href="taals.html" class="active">Taals</a>
+                <div class="nav-item-dropdown">
+                    <span class="nav-dropdown-trigger">Learn &amp; Play</span>
+                    <div class="nav-dropdown-menu">
+                        <a href="resources.html">Free Practice Sheets</a>
+                        <a href="quiz.html">Tabla Quiz</a>
+                        <a href="game.html">Rhythm Echo Game</a>
+                    </div>
+                </div>
+                <a href="https://www.youtube.com/channel/UCnfSjNZZwVl4gs_ZVn9i1ug?sub_confirmation=1"
+                    target="_blank" rel="noopener noreferrer" class="btn-primary-small">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15">
+                        <path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z" />
+                    </svg>
+                    Subscribe
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-hero">
+            <div class="container page-hero-inner">
+                <div>
+                    <span class="eyebrow">Interactive Rhythm Reference</span>
+                    <h2>Taal &amp; Bols <span class="gradient-text">Practice Library</span></h2>
+                    <p>Explore the structure of essential Indian classical Taals (Teentaal, Keherwa &amp; Dadra),
+                        practice along with the built-in beat metronome, and jump directly into Master Neev’s YouTube
+                        tutorials.</p>
+                </div>
+                <a href="resources.html" class="btn-primary">Get Free Printable Sheets &rarr;</a>
+            </div>
+        </section>
+
+        <section class="section-pad" style="padding-top: 56px;">
+            <div class="container">
+                <div class="taal-tabs" role="tablist" aria-label="Select a Taal">
+                    <button class="taal-tab-btn active" data-taal="teentaal" role="tab">
+                        Teentaal <span class="matra-count">16</span>
+                    </button>
+                    <button class="taal-tab-btn" data-taal="keherwa" role="tab">
+                        Keherwa <span class="matra-count">8</span>
+                    </button>
+                    <button class="taal-tab-btn" data-taal="dadra" role="tab">
+                        Dadra <span class="matra-count">6</span>
+                    </button>
+                    <!-- Hidden for now; unhide when ready:
+                    <button class="taal-tab-btn" data-taal="rupak" role="tab">
+                        Rupak <span class="matra-count">7</span>
+                    </button>
+                    <button class="taal-tab-btn" data-taal="jhaptaal" role="tab">
+                        Jhaptaal <span class="matra-count">10</span>
+                    </button>
+                    -->
+                </div>
+
+                <!-- Dynamic Taal Stage -->
+                <div class="taal-stage-card" id="taal-stage"></div>
+
+                <!-- Essential Tabla Bols Glossary -->
+                <div class="section-header" style="margin-top: 4.5rem;">
+                    <span class="eyebrow">Core Syllables</span>
+                    <h3>Essential Tabla Bols</h3>
+                    <p>Master these foundational strokes on the Dayan (right drum) and Bayan (left bass drum).</p>
+                </div>
+
+                <div class="bols-grid">
+                    <div class="bol-card">
+                        <div class="bol-name">Dha</div>
+                        <span class="bol-drum">Both Hands</span>
+                        <p>Resonant combined stroke played by striking <strong>Ge</strong> on the Bayan and
+                            <strong>Na</strong> on the Dayan simultaneously.</p>
+                    </div>
+                    <div class="bol-card">
+                        <div class="bol-name">Dhin</div>
+                        <span class="bol-drum">Both Hands</span>
+                        <p>Warm, open combined stroke produced by playing <strong>Ge</strong> on the Bayan together
+                            with <strong>Tin</strong> on the Dayan.</p>
+                    </div>
+                    <div class="bol-card">
+                        <div class="bol-name">Na / Ta</div>
+                        <span class="bol-drum">Dayan (Right)</span>
+                        <p>Crisp, ringing treble stroke struck on the outer rim (Chanti) with the right index finger.</p>
+                    </div>
+                    <div class="bol-card">
+                        <div class="bol-name">Tin</div>
+                        <span class="bol-drum">Dayan (Right)</span>
+                        <p>Soft, sustained tone played on the Maidan (middle area between Syahi and outer rim).</p>
+                    </div>
+                    <div class="bol-card">
+                        <div class="bol-name">Ge / Ghe</div>
+                        <span class="bol-drum">Bayan (Left)</span>
+                        <p>Deep, booming bass tone on the metal Bayan, modulated smoothly with the heel of the left palm.</p>
+                    </div>
+                    <div class="bol-card">
+                        <div class="bol-name">Te / Re / Ki / Ta</div>
+                        <span class="bol-drum">Closed Strokes</span>
+                        <p>Crisp, non-resonant syllables forming rapid rhythmic rolls like <em>Tirakita</em> across solos.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Subscribe CTA -->
+        <section class="subscribe-section" style="padding-top: 20px;">
+            <div class="container">
+                <div class="subscribe-card">
+                    <div class="subscribe-content">
+                        <span class="eyebrow">Weekly Tabla Lessons</span>
+                        <h3>Want Step-by-Step Video Breakdowns?</h3>
+                        <p>Subscribe to Master Neev Tabla on YouTube for weekly Taal lessons, Single-to-Double practice
+                            loops, and live demonstrations.</p>
+                        <a href="https://www.youtube.com/channel/UCnfSjNZZwVl4gs_ZVn9i1ug?sub_confirmation=1"
+                            target="_blank" rel="noopener noreferrer" class="btn-cta">
+                            <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22">
+                                <path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z" />
+                            </svg>
+                            Subscribe on YouTube
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <span class="logo-mark" aria-hidden="true"></span>
+                        Master Neev <span>Tabla</span>
+                    </a>
+                    <p>Official digital showcase of Master Neev — sharing Indian Classical Tabla performances, Taal
+                        tutorials, and rhythm shorts.</p>
+                </div>
+                <div class="footer-col">
+                    <h5>Explore</h5>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="videos.html">All Videos</a></li>
+                        <li><a href="shorts.html">Tabla Shorts</a></li>
+                        <li><a href="taals.html">Taal Library</a></li>
+                        <li><a href="resources.html">Free Practice Sheets</a></li>
+                        <li><a href="quiz.html">Tabla Quiz</a></li>
+                        <li><a href="game.html">Rhythm Echo Game</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h5>Connect</h5>
+                    <ul>
+                        <li><a href="https://www.youtube.com/channel/UCnfSjNZZwVl4gs_ZVn9i1ug" target="_blank"
+                                rel="noopener noreferrer">YouTube Channel</a></li>
+                        <li><a href="https://www.youtube.com/channel/UCnfSjNZZwVl4gs_ZVn9i1ug?sub_confirmation=1"
+                                target="_blank" rel="noopener noreferrer">Subscribe</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Master Neev Tabla. All rights reserved.</p>
+                <div class="footer-dedication">
+                    <img src="images/maa_saraswati.png" alt="Maa Saraswati">
+                    <span>Dedicated to Maa Saraswati — Goddess of Music &amp; Knowledge</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
